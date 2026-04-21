@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТыПрава — Анонимная помощь</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Модальное окно анонимности -->
+    <div class="modal fade" id="privacyModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <div class="logo-circle mx-auto">
+                        <i class="bi bi-house-heart-fill"></i>
+                    </div>
+                </div>
+                <div class="modal-body text-center">
+                    <h4 class="mb-3">Вы в безопасности</h4>
+                    <p class="mb-2"><i class="bi bi-shield-check"></i> 100% анонимность</p>
+                    <p class="mb-2"><i class="bi bi-clock-history"></i> История не сохраняется</p>
+                    <p class="mb-3"><i class="bi bi-incognito"></i> Данные только на вашем устройстве</p>
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        Если вы в опасности — нажмите ESC или красную кнопку SOS
+                    </div>
+                </div>
+                <div class="modal-footer border-0 justify-content-center pb-4">
+                    <button type="button" class="btn btn-primary px-4" id="acceptPrivacy">
+                        Я понимаю, продолжить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <div class="logo-circle">
+                    <i class="bi bi-house-heart-fill"></i>
+                </div>
+                <span class="ms-2">ТыПрава</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto" id="navMenu">
+                    <li class="nav-item"><a class="nav-link" href="#home">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#specialists">Специалисты</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">Новости</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#events">События</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#checklist">🚨 Тревожный чемоданчик</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="search-box me-3">
+                        <input type="text" class="form-control" id="searchInput" placeholder="Поиск...">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="bi bi-moon-stars"></i>
+                    </button>
+                    <div class="ms-3" id="authSection">
+                        <button class="btn btn-outline-primary btn-sm" id="loginButton">
+                            <i class="bi bi-person"></i> Войти
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Модальное окно входа -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Вход</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="anna@test.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="••••••">
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">Запомнить меня</label>
+                    </div>
+                    <div class="text-center">
+                        <small>Нет аккаунта? <a href="#" id="showRegisterLink">Зарегистрироваться</a></small>
+                    </div>
+                    <div class="mt-3">
+                        <small class="text-muted">Или продолжите без регистрации — все основные функции доступны!</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Позже</button>
+                    <button type="button" class="btn btn-primary" id="loginSubmitBtn">Войти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно регистрации (УПРОЩЁННОЕ) -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Быстрая регистрация</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Имя</label>
+                        <input type="text" class="form-control" id="registerName" placeholder="Анна">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="registerEmail" placeholder="anna@mail.ru">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-control" id="registerPassword" placeholder="••••••">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="registerSubmitBtn">Зарегистрироваться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно журнала настроения -->
+    <div class="modal fade" id="journalModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Новая запись</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Настроение</label>
+                        <select class="form-select" id="journalMood">
+                            <option value="😊">😊 Хорошо</option>
+                            <option value="😐">😐 Нормально</option>
+                            <option value="😢">😢 Грустно</option>
+                            <option value="😠">😠 Злюсь</option>
+                            <option value="😨">😨 Тревожно</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Запись</label>
+                        <textarea class="form-control" id="journalText" rows="4" placeholder="Опишите свои мысли..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" onclick="addJournalEntry()">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <main id="appMain">
+        <div class="container py-5 text-center">
+            <div class="spinner-border" style="color: var(--accent);"></div>
+            <p class="mt-3">Загрузка...</p>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="logo-circle mb-3">
+                        <i class="bi bi-house-heart-fill"></i>
+                    </div>
+                    <p>Цифровая платформа помощи женщинам в трудной жизненной ситуации</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Быстрые ссылки</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#specialists">Специалисты</a></li>
+                        <li><a href="#news">Новости</a></li>
+                        <li><a href="#events">События</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                        <li><a href="#checklist">🚨 Тревожный чемоданчик</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Экстренная помощь</h5>
+                    <p class="emergency-phone">
+                        <i class="bi bi-telephone-fill"></i> 112<br>
+                        <i class="bi bi-telephone-fill"></i> 8 (800) 7000-600<br>
+                        <small>Круглосуточно, бесплатно</small>
+                    </p>
+                    <p class="mt-2">
+                        <kbd>ESC</kbd> — быстрый выход
+                    </p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <small>© 2026 ТыПрава. Все права защищены.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка SOS -->
+    <div class="sos-button" id="sosButton">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span>SOS</span>
+    </div>
+
+    <!-- Модальное окно SOS -->
+    <div class="modal fade" id="sosModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content sos-modal-content">
+                <div class="modal-header bg-danger text-white border-0">
+                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle-fill"></i> ЭКСТРЕННАЯ ПОМОЩЬ</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <strong>Если вы в опасности — немедленно звоните!</strong>
+                    </div>
+                    <ul class="list-unstyled emergency-list">
+                        <li><i class="bi bi-telephone-fill"></i> <strong>112</strong> — Единый номер спасения</li>
+                        <li><i class="bi bi-telephone-fill"></i> <strong>102</strong> — Полиция</li>
+                        <li><i class="bi bi-telephone-fill"></i> <strong>103</strong> — Скорая помощь</li>
+                        <li><i class="bi bi-telephone-fill"></i> <strong>8 (800) 7000-600</strong> — Центр «АННА»</li>
+                    </ul>
+                    <hr>
+                    <button class="btn btn-danger w-100 mb-2" onclick="emergencyExit()">
+                        <i class="bi bi-box-arrow-right"></i> ПОКИНУТЬ САЙТ
+                    </button>
+                    <p class="text-muted small mt-2 text-center">
+                        <kbd>ESC</kbd> — мгновенный выход
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка чата -->
+    <div class="chat-widget-button" id="chatWidgetButton">
+        <i class="bi bi-chat-dots-fill"></i>
+        <span>Чат</span>
+    </div>
+
+    <!-- Offcanvas чат -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="chatOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="chatOffcanvasTitle">
+                <i class="bi bi-shield-check"></i> Анонимный чат
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message operator">
+                    <div class="message-content">
+                        Здравствуйте. Вы в безопасном пространстве. Я здесь, чтобы выслушать и помочь.
+                    </div>
+                    <small>Оператор</small>
+                </div>
+            </div>
+            <div class="quick-replies">
+                <button class="btn btn-sm btn-outline-primary quick-reply" data-message="Мне страшно, помогите">Мне страшно</button>
+                <button class="btn btn-sm btn-outline-primary quick-reply" data-message="Нужна юридическая консультация">Нужен юрист</button>
+                <button class="btn btn-sm btn-outline-primary quick-reply" data-message="Где найти убежище?">Где убежище?</button>
+            </div>
+            <div class="chat-input">
+                <input type="text" class="form-control" id="chatInput" placeholder="Напишите сообщение...">
+                <button class="btn btn-primary" id="sendMessageBtn">
+                    <i class="bi bi-send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   <script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/pages/events.js"></script>   <!-- ← ДОБАВЬ ЭТУ СТРОКУ -->
+</body>
+</html>
